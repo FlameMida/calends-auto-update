@@ -60,4 +60,5 @@ jobs:
           D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
           D1_DATABASE_NAME: ${{ secrets.D1_DATABASE_NAME }}
           APP_URL: ${{ secrets.APP_URL }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
         run: bash ../scripts/deploy.sh
