@@ -41,6 +41,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
         run: |
+          npm ci --ignore-scripts
           git clone --depth 1 --branch "$RELEASE_TAG" https://github.com/imetn/calends.git upstream
           cd upstream
           npm ci

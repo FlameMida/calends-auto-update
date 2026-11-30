@@ -1,0 +1,7 @@
+{
+  "name": "calends-auto-update",
+  "private": true,
+  "dependencies": {
+    "jsonc-parser": "3.3.1"
+  }
+}

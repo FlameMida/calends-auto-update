@@ -1,12 +1,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { parse } from 'jsonc-parser';
 
-const require = createRequire(resolve('package.json'));
-const ts = require('typescript');
 const source = 'wrangler.jsonc';
-const { config, error } = ts.parseConfigFileTextToJson(source, readFileSync(source, 'utf8'));
-if (error) throw new Error('Invalid upstream Wrangler configuration.');
+const errors = [];
+const config = parse(readFileSync(source, 'utf8'), errors, { allowTrailingComma: true });
+if (errors.length || typeof config !== 'object' || !config) {
+  throw new Error('Invalid upstream Wrangler configuration.');
+}
 
 const { WORKER_NAME, D1_DATABASE_NAME, D1_DATABASE_ID, APP_URL } = process.env;
 const database = config.d1_databases?.find(({ binding }) => binding === 'DB');
